@@ -16,7 +16,7 @@ export const flowers: Record<string, Flower> = {
     "shark-flower": {
         id: "shark-flower",
         name: "Shark Flower Bouquet",
-        message: "You're jawsome and you make my heart swim! 🦈�",
+        message: "You&apos;re jawsome and you make my heart swim! 🦈💙",
         colors: {
             primary: "#1E40AF",
             secondary: "#3B82F6",
@@ -24,7 +24,7 @@ export const flowers: Record<string, Flower> = {
             background: "linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 50%, #93C5FD 100%)"
         },
         emoji: "🦈",
-        description: "On that special August 17th night, after discussing digital flowers, you adorably requested a shark-themed flower bouquet. Despite searching everywhere and finding nothing like it, your unique wish inspired me to create something special. Instead of giving up, I decided to build this website just for you, combining flowers with sharks in a way that's uniquely ours. This digital bloom represents how sometimes the most meaningful gifts come from the heart, even if they're a bit unconventional! 🌸🦈"
+        description: "On that special August 17th night, after discussing digital flowers, you adorably requested a shark-themed flower bouquet. Despite searching everywhere and finding nothing like it, your unique wish inspired me to create something special. Instead of giving up, I decided to build this website just for you, combining flowers with sharks in a way that&apos;s uniquely ours. This digital bloom represents how sometimes the most meaningful gifts come from the heart, even if they&apos;re a bit unconventional! 🌸🦈"
     },
     "rose-garden": {
         id: "rose-garden",
@@ -37,7 +37,7 @@ export const flowers: Record<string, Flower> = {
             background: "linear-gradient(135deg, #FFE4E1 0%, #FFB6C1 50%, #FF69B4 100%)"
         },
         emoji: "🌹",
-        description: "Classic red roses, the timeless symbol of passionate love. Each petal represents a memory we've created together, and every thorn reminds me that love is worth fighting for. Like roses in a garden, our love grows stronger with time, deeper with each season, and more beautiful with every passing day."
+        description: "Classic red roses, the timeless symbol of passionate love. Each petal represents a memory we&apos;ve created together, and every thorn reminds me that love is worth fighting for. Like roses in a garden, our love grows stronger with time, deeper with each season, and more beautiful with every passing day."
     },
     "sunflower-field": {
         id: "sunflower-field",

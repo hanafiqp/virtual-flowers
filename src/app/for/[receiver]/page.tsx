@@ -61,7 +61,7 @@ export default function ReceiverPage({ params }: PageProps) {
               }}
               transition={{ duration: 2, repeat: Infinity }}
             >
-              You've Got a New Flower! 💐
+              You&apos;ve Got a New Flower! 💐
             </motion.h1>
             
             <motion.p 
@@ -172,8 +172,8 @@ export default function ReceiverPage({ params }: PageProps) {
                 <div className="text-3xl">💕</div>
               </motion.div>
 
-              <p className="text-center text-lg font-medium text-pink-600 mt-3">
-                "Every flower tells a story, and this one is yours."
+              <p className="text-center text-lg font-medium text-pink-600 mt-3 font-handwriting">
+                &ldquo;Every flower tells a story, and this one is yours.&rdquo;
               </p>
             </div>
           </motion.div>
