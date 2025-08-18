@@ -1,0 +1,66 @@
+<svg width="400" height="400" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="petalGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FFB6C1;stop-opacity:0.9" />
+      <stop offset="100%" style="stop-color:#FF69B4;stop-opacity:0.7" />
+    </radialGradient>
+    <radialGradient id="centerGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFA500;stop-opacity:0.8" />
+    </radialGradient>
+  </defs>
+  
+  <!-- Large decorative flower -->
+  <g transform="translate(200,200)">
+    <!-- Outer petals -->
+    <g opacity="0.8">
+      <ellipse cx="0" cy="-40" rx="20" ry="35" fill="url(#petalGradient)" transform="rotate(0)"/>
+      <ellipse cx="0" cy="-40" rx="20" ry="35" fill="url(#petalGradient)" transform="rotate(45)"/>
+      <ellipse cx="0" cy="-40" rx="20" ry="35" fill="url(#petalGradient)" transform="rotate(90)"/>
+      <ellipse cx="0" cy="-40" rx="20" ry="35" fill="url(#petalGradient)" transform="rotate(135)"/>
+      <ellipse cx="0" cy="-40" rx="20" ry="35" fill="url(#petalGradient)" transform="rotate(180)"/>
+      <ellipse cx="0" cy="-40" rx="20" ry="35" fill="url(#petalGradient)" transform="rotate(225)"/>
+      <ellipse cx="0" cy="-40" rx="20" ry="35" fill="url(#petalGradient)" transform="rotate(270)"/>
+      <ellipse cx="0" cy="-40" rx="20" ry="35" fill="url(#petalGradient)" transform="rotate(315)"/>
+    </g>
+    
+    <!-- Inner petals -->
+    <g opacity="0.9">
+      <ellipse cx="0" cy="-25" rx="12" ry="20" fill="#FF1493" transform="rotate(22.5)"/>
+      <ellipse cx="0" cy="-25" rx="12" ry="20" fill="#FF1493" transform="rotate(67.5)"/>
+      <ellipse cx="0" cy="-25" rx="12" ry="20" fill="#FF1493" transform="rotate(112.5)"/>
+      <ellipse cx="0" cy="-25" rx="12" ry="20" fill="#FF1493" transform="rotate(157.5)"/>
+      <ellipse cx="0" cy="-25" rx="12" ry="20" fill="#FF1493" transform="rotate(202.5)"/>
+      <ellipse cx="0" cy="-25" rx="12" ry="20" fill="#FF1493" transform="rotate(247.5)"/>
+      <ellipse cx="0" cy="-25" rx="12" ry="20" fill="#FF1493" transform="rotate(292.5)"/>
+      <ellipse cx="0" cy="-25" rx="12" ry="20" fill="#FF1493" transform="rotate(337.5)"/>
+    </g>
+    
+    <!-- Center -->
+    <circle cx="0" cy="0" r="15" fill="url(#centerGradient)"/>
+    <circle cx="0" cy="0" r="8" fill="#FFD700"/>
+  </g>
+  
+  <!-- Decorative leaves -->
+  <g opacity="0.6">
+    <path d="M50 300 Q30 280 40 250 Q60 240 80 260 Q70 290 50 300" fill="#228B22"/>
+    <path d="M350 100 Q370 80 360 50 Q340 40 320 60 Q330 90 350 100" fill="#32CD32"/>
+    <path d="M100 80 Q80 60 90 30 Q110 20 130 40 Q120 70 100 80" fill="#228B22"/>
+    <path d="M320 350 Q340 330 330 300 Q310 290 290 310 Q300 340 320 350" fill="#32CD32"/>
+  </g>
+  
+  <!-- Small scattered flowers -->
+  <g opacity="0.7">
+    <circle cx="80" cy="150" r="8" fill="#FFB6C1"/>
+    <circle cx="80" cy="150" r="4" fill="#FF69B4"/>
+    
+    <circle cx="320" cy="200" r="6" fill="#DDA0DD"/>
+    <circle cx="320" cy="200" r="3" fill="#9370DB"/>
+    
+    <circle cx="150" cy="350" r="7" fill="#F0E68C"/>
+    <circle cx="150" cy="350" r="3" fill="#FFD700"/>
+    
+    <circle cx="300" cy="80" r="5" fill="#FFB6C1"/>
+    <circle cx="300" cy="80" r="2" fill="#FF1493"/>
+  </g>
+</svg>
