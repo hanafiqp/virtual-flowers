@@ -16,7 +16,7 @@ export const flowers: Record<string, Flower> = {
     "shark-flower": {
         id: "shark-flower",
         name: "Shark Flower Bouquet",
-        message: "You&apos;re jawsome and you make my heart swim! 🦈💙",
+        message: "You're jawsome and you make my heart swim! 🦈💙",
         colors: {
             primary: "#1E40AF",
             secondary: "#3B82F6",
