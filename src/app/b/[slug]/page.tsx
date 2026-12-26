@@ -5,6 +5,7 @@ import { db } from "@/lib/db";
 import { getBouquet } from "@/lib/bouquet/repo";
 import { DICTS } from "@/i18n/dict";
 import Reveal from "@/components/recipient/Reveal";
+import PhotoReveal from "@/components/florist/PhotoReveal";
 
 export const dynamic = "force-dynamic";
 
@@ -34,5 +35,5 @@ export default async function BouquetPage({ params }: { params: Params }) {
 
   // Views are counted when the gift is opened (see Reveal), not on page load,
   // so link previews and refreshes do not write to the database.
-  return <Reveal bouquet={b} />;
+  return b.style === "photo" ? <PhotoReveal bouquet={b} /> : <Reveal bouquet={b} />;
 }

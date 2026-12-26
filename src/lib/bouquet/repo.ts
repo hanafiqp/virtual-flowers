@@ -9,6 +9,7 @@ export const REPORTS_TO_HIDE = 3;
 
 type Row = {
   slug: string;
+  style: BouquetData["style"];
   locale: BouquetData["locale"];
   theme: BouquetData["theme"];
   recipient: string;
@@ -23,6 +24,7 @@ type Row = {
 
 const toBouquet = (r: Row): Bouquet => ({
   slug: r.slug,
+  style: r.style,
   locale: r.locale,
   theme: r.theme,
   recipient: r.recipient,
@@ -44,8 +46,8 @@ export async function createBouquet(
   for (let attempt = 0; attempt < 5; attempt++) {
     const slug = newSlug();
     const rows = await sql`
-      INSERT INTO bouquets (slug, edit_token_hash, locale, theme, recipient, sender, message, wrap, ribbon, stems)
-      VALUES (${slug}, ${sha256(editToken)}, ${data.locale}, ${data.theme}, ${data.recipient},
+      INSERT INTO bouquets (slug, edit_token_hash, style, locale, theme, recipient, sender, message, wrap, ribbon, stems)
+      VALUES (${slug}, ${sha256(editToken)}, ${data.style}, ${data.locale}, ${data.theme}, ${data.recipient},
               ${data.sender}, ${data.message}, ${data.wrap}, ${data.ribbon}, ${sql.json(data.stems)})
       ON CONFLICT (slug) DO NOTHING
       RETURNING slug`;
@@ -57,7 +59,7 @@ export async function createBouquet(
 /** Public read. Hidden (reported) bouquets return null. */
 export async function getBouquet(sql: postgres.Sql, slug: string): Promise<Bouquet | null> {
   const rows = await sql<Row[]>`
-    SELECT slug, locale, theme, recipient, sender, message, wrap, ribbon, stems, views, created_at
+    SELECT slug, style, locale, theme, recipient, sender, message, wrap, ribbon, stems, views, created_at
     FROM bouquets WHERE slug = ${slug} AND NOT hidden`;
   return rows.length ? toBouquet(rows[0]) : null;
 }
@@ -69,7 +71,7 @@ export async function getBouquetForEdit(
   token: string,
 ): Promise<{ bouquet: Bouquet; hidden: boolean } | null> {
   const rows = await sql<(Row & { edit_token_hash: string; hidden: boolean })[]>`
-    SELECT slug, locale, theme, recipient, sender, message, wrap, ribbon, stems, views, created_at, edit_token_hash, hidden
+    SELECT slug, style, locale, theme, recipient, sender, message, wrap, ribbon, stems, views, created_at, edit_token_hash, hidden
     FROM bouquets WHERE slug = ${slug}`;
   if (!rows.length || !tokenMatches(token, rows[0].edit_token_hash)) return null;
   return { bouquet: toBouquet(rows[0]), hidden: rows[0].hidden };
@@ -84,7 +86,7 @@ export async function updateBouquet(
 ): Promise<boolean> {
   const rows = await sql`
     UPDATE bouquets SET
-      locale = ${data.locale}, theme = ${data.theme}, recipient = ${data.recipient},
+      style = ${data.style}, locale = ${data.locale}, theme = ${data.theme}, recipient = ${data.recipient},
       sender = ${data.sender}, message = ${data.message}, wrap = ${data.wrap},
       ribbon = ${data.ribbon}, stems = ${sql.json(data.stems)}, updated_at = now()
     WHERE slug = ${slug} AND edit_token_hash = ${sha256(token)}

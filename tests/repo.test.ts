@@ -50,6 +50,15 @@ describe("bouquet repo", () => {
     expect((await getBouquet(sql, slug))!.message).toBe("baru");
   });
 
+  it("stores and returns the style of photo bouquets", async () => {
+    const { slotStems } = await import("@/lib/bouquet/photo");
+    const d = bouquetInputSchema.parse({ style: "photo", locale: "id", theme: "love", recipient: "Sari", sender: "Budi", message: "Halo",
+      wrap: "tissue", ribbon: "satin-pink", stems: slotStems(["p-rose-deep", "p-peony-red", "p-rose-pink"]) });
+    const { slug, editToken } = await createBouquet(sql, d);
+    expect((await getBouquet(sql, slug))!).toMatchObject({ style: "photo", wrap: "tissue", ribbon: "satin-pink" });
+    expect((await getBouquetForEdit(sql, slug, editToken))!.bouquet.style).toBe("photo");
+  });
+
   it("counts views", async () => {
     const { slug } = await createBouquet(sql, data());
     await countView(sql, slug);

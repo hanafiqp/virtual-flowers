@@ -106,6 +106,7 @@ export function surprise(
   const recipient = opts.recipient ?? "";
   const sender = opts.sender ?? "";
   return {
+    style: "svg",
     locale,
     theme,
     recipient,

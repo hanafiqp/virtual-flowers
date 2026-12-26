@@ -15,9 +15,6 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const locale = await getLocale();
   return (
-    <div className="min-h-dvh bg-gradient-to-br from-pink-50 via-white to-violet-50">
-      <SiteHeader locale={locale} />
-      <EditLoader slug={slug} uiLocale={locale} />
-    </div>
+    <EditLoader slug={slug} uiLocale={locale} header={<SiteHeader locale={locale} />} />
   );
 }

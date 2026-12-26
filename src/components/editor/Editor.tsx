@@ -10,14 +10,14 @@ import { generateMessage, retargetGreeting } from "@/lib/bouquet/messages";
 import { makeRng, randomSeed } from "@/lib/rng";
 import {
   FLOWERS,
-  FLOWER_IDS,
+  SVG_FLOWER_IDS as FLOWER_IDS,
   LIMITS,
   RIBBONS,
-  RIBBON_IDS,
+  SVG_RIBBON_IDS as RIBBON_IDS,
   THEMES,
   THEME_IDS,
   WRAPS,
-  WRAP_IDS,
+  SVG_WRAP_IDS as WRAP_IDS,
   type FlowerId,
   type Locale,
 } from "@/lib/bouquet/catalog";
