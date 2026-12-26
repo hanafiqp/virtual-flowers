@@ -59,3 +59,13 @@ describe("text cleaning (review finding: bidi controls)", () => {
     expect(r.message).toBe("hithere");
   });
 });
+
+describe("greeting follows the recipient name (e2e finding)", () => {
+  it("updates the greeting line when the name changes", async () => {
+    const { retargetGreeting } = await import("@/lib/bouquet/messages");
+    expect(retargetGreeting("Untuk Sari,\n\nHalo", "id", "Sari", "Dewi")).toBe("Untuk Dewi,\n\nHalo");
+    expect(retargetGreeting("Dear Sam,\n\nHi", "en", "Sam", "")).toBe("Hi");
+    expect(retargetGreeting("Hi there", "en", "", "Sam")).toBe("Hi there");
+    expect(retargetGreeting("My own words for Sari", "en", "Sari", "Dewi")).toBe("My own words for Sari");
+  });
+});

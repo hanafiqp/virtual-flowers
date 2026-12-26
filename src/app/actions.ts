@@ -25,6 +25,8 @@ const TOKEN_RE = /^[A-Za-z0-9_-]{43}$/;
 // Per visitor (hashed IP bucket), per 10 minutes.
 const LIMITS = { create: 10, update: 40, report: 5, edit: 30, view: 60 } as const;
 const WINDOW = 600;
+// Per IPv6 /48 (one home/office network holds many /64s), per 10 minutes.
+const CREATES_PER_NETWORK = 30;
 // Across all visitors, per hour: protects the free database from scripted floods.
 const GLOBAL_CREATES_PER_HOUR = 500;
 
@@ -40,6 +42,8 @@ export async function createBouquetAction(input: unknown): Promise<SaveResult> {
   if (!parsed.success) return { ok: false, error: "invalid" };
   try {
     if (!(await allowed("create"))) return { ok: false, error: "rate" };
+    const net = `create48:${ipHash(await clientIp(), 48)}`;
+    if (!(await hitRateLimit(db(), net, CREATES_PER_NETWORK, WINDOW))) return { ok: false, error: "rate" };
     if (!(await hitRateLimit(db(), "create:global", GLOBAL_CREATES_PER_HOUR, 3600))) return { ok: false, error: "rate" };
     const { slug, editToken } = await createBouquet(db(), parsed.data);
     return { ok: true, slug, editToken };
@@ -96,7 +100,8 @@ export async function reportAction(input: unknown): Promise<{ ok: boolean }> {
   try {
     const ip = ipHash(await clientIp());
     if (!(await hitRateLimit(db(), `report:${ip}`, LIMITS.report, WINDOW))) return { ok: false };
-    const r = await reportBouquet(db(), parsed.data.slug, parsed.data.reason, ip);
+    // Reporters are counted per IPv6 /48, so one network cannot hide a bouquet alone.
+    const r = await reportBouquet(db(), parsed.data.slug, parsed.data.reason, ipHash(await clientIp(), 48));
     return { ok: r === "ok" };
   } catch (e) {
     console.error("reportAction", e);

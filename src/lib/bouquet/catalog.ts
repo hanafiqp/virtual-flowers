@@ -1,5 +1,6 @@
-// Everything a bouquet can be made of. IDs here are saved in the database,
-// so never rename or remove an ID; only add new ones.
+// Everything a bouquet can be made of. IDs and flower colours here are saved
+// in the database, so never rename or remove an ID or a colour; only add new
+// ones. (Removing one makes old bouquets fail validation when edited.)
 
 export const LOCALES = ["id", "en"] as const;
 export type Locale = (typeof LOCALES)[number];

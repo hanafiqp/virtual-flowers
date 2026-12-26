@@ -25,8 +25,8 @@ npm test                          # unit + database tests
 ## Deploy (Vercel + Neon, both free plans)
 
 1. In Vercel, the Neon integration sets `DATABASE_URL`. Use the **pooled** connection string.
-2. Add `IP_HASH_SALT` (at least 32 random characters, e.g. `openssl rand -hex 24`; the app refuses to run without it) in Vercel → Settings → Environment Variables.
-3. Run the migration once against Neon with the **direct** (non-pooled) URL, so its lock holds: `DATABASE_URL=<neon direct url> node scripts/migrate.mjs`.
+2. Add `IP_HASH_SALT` for **both Production and Preview** (at least 32 random characters, e.g. `openssl rand -hex 24`; the server refuses to start without it) in Vercel → Settings → Environment Variables.
+3. Run the migration once against Neon with the **direct** (non-pooled) URL, (the script refuses the `-pooler` host): `DATABASE_URL=<neon direct url> node scripts/migrate.mjs`.
 4. Deploy.
 
 Free-plan notes: Vercel Hobby is for non-commercial use only. Paid "Pro" features later mean moving to a paid Vercel plan. Neon Free does not bill overages; writes fail when the 1 GB limit is reached.

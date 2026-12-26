@@ -114,7 +114,7 @@ function countOpenOnce(slug: string) {
 
 function Report({ slug, locale }: { slug: string; locale: Bouquet["locale"] }) {
   const t = DICTS[locale];
-  const [state, setState] = useState<"closed" | "open" | "sending" | "done">("closed");
+  const [state, setState] = useState<"closed" | "open" | "sending" | "done" | "failed">("closed");
   const [reason, setReason] = useState("");
 
   if (state === "done") return <p className="mt-4 text-center text-xs text-slate-500">{t.reportThanks}</p>;
@@ -134,13 +134,14 @@ function Report({ slug, locale }: { slug: string; locale: Bouquet["locale"] }) {
         e.preventDefault();
         if (!reason.trim()) return;
         setState("sending");
-        await reportAction({ slug, reason }).catch(() => null);
-        setState("done");
+        const r = await reportAction({ slug, reason }).catch(() => null);
+        setState(r?.ok ? "done" : "failed");
       }}
     >
       <label className="mb-2 block text-sm font-medium text-slate-700" htmlFor="report-reason">{t.reportTitle}</label>
       <textarea id="report-reason" value={reason} onChange={(e) => setReason(e.target.value)} maxLength={LIMITS.reportReason} rows={3}
         placeholder={t.reportPh} className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+      {state === "failed" && <p role="alert" className="mt-2 text-sm text-rose-600">{t.reportFailed}</p>}
       <div className="mt-2 flex justify-end gap-2">
         <button type="button" onClick={() => setState("closed")} className="rounded-xl px-3 py-1.5 text-sm text-slate-600">{t.cancel}</button>
         <button disabled={state === "sending" || !reason.trim()} className="rounded-xl bg-slate-800 px-3 py-1.5 text-sm text-white disabled:opacity-50">{t.reportSend}</button>

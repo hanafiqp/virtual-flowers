@@ -6,7 +6,7 @@ import { Copy, Check, Dices, Sparkles, Trash2, ArrowUpToLine, CopyPlus, Wand2, S
 import { BouquetView, VIEW_H, VIEW_W } from "@/components/bouquet/BouquetView";
 import { FlowerHead } from "@/components/bouquet/FlowerHead";
 import { autoArrange, normalizeZ, surprise } from "@/lib/bouquet/arrange";
-import { generateMessage } from "@/lib/bouquet/messages";
+import { generateMessage, retargetGreeting } from "@/lib/bouquet/messages";
 import { makeRng, randomSeed } from "@/lib/rng";
 import {
   FLOWERS,
@@ -339,7 +339,7 @@ export default function Editor({ uiLocale, initial, edit }: EditorProps) {
             <div className="grid grid-cols-2 gap-3">
               <Field label={t.recipient}>
                 <input value={b.recipient} maxLength={LIMITS.name} placeholder={t.recipientPh}
-                  onChange={(e) => dispatch({ type: "set", patch: { recipient: e.target.value } })}
+                  onChange={(e) => dispatch({ type: "set", patch: { recipient: e.target.value, message: retargetGreeting(b.message, b.locale, b.recipient, e.target.value) } })}
                   className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-pink-400" />
               </Field>
               <Field label={t.sender}>

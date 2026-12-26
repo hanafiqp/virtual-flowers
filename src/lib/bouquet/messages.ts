@@ -145,3 +145,17 @@ export function generateMessage(
   const fresh = options.filter((m) => m !== avoid);
   return pick(rng, fresh.length ? fresh : options);
 }
+
+/**
+ * When the recipient's name changes after a message was generated, update
+ * the greeting line we added. Messages the user wrote are left alone.
+ */
+export function retargetGreeting(message: string, locale: Locale, oldTo: string, newTo: string): string {
+  const old = oldTo.trim();
+  if (!old) return message;
+  const prefix = `${GREETING[locale](old)}\n\n`;
+  if (!message.startsWith(prefix)) return message;
+  const body = message.slice(prefix.length);
+  const to = newTo.trim();
+  return to ? `${GREETING[locale](to)}\n\n${body}` : body;
+}

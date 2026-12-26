@@ -37,7 +37,4 @@ CREATE TABLE rate_limits (
 
 CREATE INDEX rate_limits_window_idx ON rate_limits (window_start);
 
-CREATE TABLE schema_migrations (
-  name       text PRIMARY KEY,
-  applied_at timestamptz NOT NULL DEFAULT now()
-);
+-- schema_migrations is created by scripts/migrate.mjs.
