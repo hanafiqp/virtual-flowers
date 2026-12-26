@@ -39,7 +39,7 @@ export default function Home() {
     if (!flower) {
       setToast({ 
         show: true, 
-        message: "Hmm, this bouquet key doesn&apos;t exist. Try a different one! 💕", 
+        message: "Hmm, this bouquet key doesn’t exist. Try a different one! 💕", 
         type: "error" 
       });
       return;
