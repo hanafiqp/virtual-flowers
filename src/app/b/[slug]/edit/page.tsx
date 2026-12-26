@@ -15,9 +15,6 @@ export default async function EditPage({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const locale = await getLocale();
   return (
-    <div className="vf-page">
-      <SiteHeader locale={locale} />
-      <EditLoader slug={slug} uiLocale={locale} />
-    </div>
+    <EditLoader slug={slug} uiLocale={locale} header={<SiteHeader locale={locale} />} />
   );
 }

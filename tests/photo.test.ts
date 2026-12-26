@@ -80,3 +80,19 @@ describe("review fixes (florist flow)", () => {
     }
   });
 });
+
+describe("second review fixes", () => {
+  it("tag text never splits an emoji sequence", async () => {
+    const { tagText } = await import("@/lib/bouquet/photo");
+    const couple = "👩‍❤️‍👨";
+    const out = tagText(`for Ana ${couple}${couple}${couple}`, 10);
+    const graphemes = [...new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(out.replace(/…$/, ""))].map((s) => s.segment);
+    for (const g of graphemes) if (/\p{Extended_Pictographic}/u.test(g)) expect(g).toBe(couple);
+  });
+
+  it("the browser uses the same cleanup as the server for required fields", async () => {
+    const { visibleText } = await import("@/lib/bouquet/schema");
+    expect(visibleText("​ ‎")).toBe("");
+    expect(visibleText("  Sari​ ")).toBe("Sari");
+  });
+});

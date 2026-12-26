@@ -10,7 +10,10 @@ import { DICTS } from "@/i18n/dict";
 
 // The edit token sits in the URL fragment (#t=...), which browsers never send
 // to the server or in Referer headers. Read it here and send it to the action.
-export default function EditLoader({ slug, uiLocale }: { slug: string; uiLocale: Locale }) {
+// Classic (svg) bouquets keep their original page look; photo bouquets use the florist look.
+const CLASSIC_PAGE = "min-h-dvh bg-gradient-to-br from-pink-50 via-white to-violet-50";
+
+export default function EditLoader({ slug, uiLocale, header }: { slug: string; uiLocale: Locale; header: React.ReactNode }) {
   const t = DICTS[uiLocale];
   const [state, setState] = useState<
     { status: "loading" } | { status: "bad"; message: string } | { status: "ok"; b: Bouquet; token: string; hidden: boolean }
@@ -31,19 +34,20 @@ export default function EditLoader({ slug, uiLocale }: { slug: string; uiLocale:
     };
   }, [slug, t]);
 
-  if (state.status === "loading") return <p className="py-20 text-center text-slate-500">…</p>;
-  if (state.status === "bad") return <p className="mx-auto max-w-md px-4 py-20 text-center text-slate-600">{state.message}</p>;
+  if (state.status === "loading") return <div className="vf-page">{header}<p className="py-20 text-center text-[var(--vf-muted)]">…</p></div>;
+  if (state.status === "bad") return <div className="vf-page">{header}<p className="mx-auto max-w-md px-4 py-20 text-center">{state.message}</p></div>;
 
   const { b, token, hidden } = state;
   const initial = { style: b.style, locale: b.locale, theme: b.theme, recipient: b.recipient, sender: b.sender, message: b.message, wrap: b.wrap, ribbon: b.ribbon, stems: b.stems };
   return (
-    <>
+    <div className={b.style === "photo" ? "vf-page" : CLASSIC_PAGE}>
+    {header}
     {hidden && <p role="status" className="mx-auto max-w-3xl px-4 pb-2 text-center text-sm text-amber-800"><span className="inline-block rounded-xl bg-amber-50 px-3 py-2">{t.hiddenNotice}</span></p>}
     {b.style === "photo" ? (
       <FloristFlow uiLocale={uiLocale} edit={{ slug, token }} initial={initial} />
     ) : (
       <Editor uiLocale={uiLocale} edit={{ slug, token }} initial={initial} />
     )}
-    </>
+    </div>
   );
 }

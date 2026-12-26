@@ -46,6 +46,7 @@ export function flowersOf(stems: readonly Stem[]): FlowerId[] {
 
 /** Text for the little tag: whole characters only, with an ellipsis when cut. */
 export function tagText(text: string, max = 18): string {
-  const chars = Array.from(text);
+  // Grapheme clusters, so emoji sequences (ZWJ, flags, skin tones) stay whole.
+  const chars = [...new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(text)].map((s) => s.segment);
   return chars.length <= max ? text : chars.slice(0, max).join("").trimEnd() + "…";
 }

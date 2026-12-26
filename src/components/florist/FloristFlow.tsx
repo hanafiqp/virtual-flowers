@@ -22,7 +22,7 @@ import {
 } from "@/lib/bouquet/catalog";
 import { flowersOf, slotStems } from "@/lib/bouquet/photo";
 import { generateMessage } from "@/lib/bouquet/messages";
-import type { BouquetData } from "@/lib/bouquet/schema";
+import { visibleText, type BouquetData } from "@/lib/bouquet/schema";
 import { makeRng, randomSeed } from "@/lib/rng";
 import { DICTS } from "@/i18n/dict";
 import { createBouquetAction, updateBouquetAction, type SaveResult } from "@/app/actions";
@@ -67,7 +67,7 @@ export default function FloristFlow({ uiLocale, initial, edit, prefill }: Floris
 
   const stems = useMemo(() => slotStems(flowers), [flowers]);
   const enough = flowers.length >= PHOTO_LIMITS.minStems;
-  const canNext = step === 1 ? enough : step === 3 ? to.trim().length > 0 && msg.trim().length > 0 : true;
+  const canNext = step === 1 ? enough : step === 3 ? visibleText(to).length > 0 && visibleText(msg).length > 0 : true;
 
   const go = (n: number) => {
     setStep(n);
@@ -83,9 +83,23 @@ export default function FloristFlow({ uiLocale, initial, edit, prefill }: Floris
   const removeFlower = (i: number) => {
     setDrop(null);
     setFlowers(flowers.filter((_, k) => k !== i));
+    focusAfterRemove.current = i;
   };
+  // Keep keyboard focus on the list after a Remove button disappears.
+  const focusAfterRemove = useRef<number | null>(null);
+  const chips = useRef<HTMLUListElement>(null);
+  const count = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const i = focusAfterRemove.current;
+    if (i === null) return;
+    focusAfterRemove.current = null;
+    const buttons = chips.current?.querySelectorAll("button");
+    const next = buttons?.[Math.min(i, buttons.length - 1)];
+    (next ?? count.current)?.focus();
+  }, [flowers]);
 
-  const idea = () => setMsg(generateMessage(rng, theme, locale, { recipient: to }, msg));
+  // No greeting in the idea: the card already starts with "Untuk <name>,".
+  const idea = () => setMsg(generateMessage(rng, theme, locale, {}, msg));
 
   const data = (): BouquetData => ({
     style: "photo",
@@ -119,7 +133,7 @@ export default function FloristFlow({ uiLocale, initial, edit, prefill }: Floris
   return (
     <div ref={top} className="mx-auto flex min-h-[calc(100dvh-64px)] w-full max-w-[520px] flex-col items-center px-4">
       <div className="mt-1 text-[13px] font-bold text-[var(--vf-muted)]">{t.stepOf(step + 1)}</div>
-      <h1 ref={heading} tabIndex={-1} aria-live="polite" className="mt-1 text-center text-2xl font-extrabold tracking-tight outline-none">{titles[step]}</h1>
+      <h1 ref={heading} tabIndex={-1} className="mt-1 text-center text-2xl font-extrabold tracking-tight outline-none">{titles[step]}</h1>
       <p className="mt-1 min-h-[1.3em] text-center text-sm text-[var(--vf-muted)]">{subs[step]}</p>
 
       {step !== 3 && (
@@ -128,11 +142,11 @@ export default function FloristFlow({ uiLocale, initial, edit, prefill }: Floris
             stems={step >= 1 ? stems : []}
             wrap={wrap}
             ribbon={step >= 2 ? ribbon : null}
-            tag={step >= 4 ? t.tagFor(to.trim()) : null}
+            tag={step >= 4 ? DICTS[locale].tagFor(visibleText(to)) : null}
             onStemClick={step === 1 ? removeFlower : undefined}
             dropIndex={step === 1 ? drop : null}
             className="h-full w-full"
-            title={titles[step]}
+            title={t.bouquetAlt}
           />
         </div>
       )}
@@ -149,9 +163,9 @@ export default function FloristFlow({ uiLocale, initial, edit, prefill }: Floris
         {step === 1 && (
           <>
             {flowers.length > 0 && (
-              <ul aria-label={t.chosen} className="flex max-w-full flex-wrap justify-center gap-1.5">
+              <ul ref={chips} aria-label={t.chosen} className="flex max-w-full flex-wrap justify-center gap-1.5">
                 {flowers.map((id, i) => (
-                  <li key={`${i}-${id}`}>
+                  <li key={i}>
                     <button onClick={() => removeFlower(i)} aria-label={t.removeFlower(FLOWERS[id].label[uiLocale])}
                       className="rounded-full border border-[var(--vf-line)] bg-[#fffdf8] px-2.5 py-1 text-xs text-[var(--vf-ink)]">
                       {FLOWERS[id].label[uiLocale]} <span aria-hidden>×</span>
@@ -160,7 +174,7 @@ export default function FloristFlow({ uiLocale, initial, edit, prefill }: Floris
                 ))}
               </ul>
             )}
-            <div className="vf-bucket flex max-w-full gap-2 overflow-x-auto rounded-[18px] bg-[var(--vf-panel)] px-2 pb-2.5 pt-2 shadow-[0_8px_24px_-16px_rgba(60,40,20,.4)]">
+            <Bucket>
               {PHOTO_FLOWER_IDS.map((id) => (
                 <button key={id} onClick={() => addFlower(id)} className="w-[72px] flex-none text-xs text-[var(--vf-muted)] active:scale-95" aria-label={`+ ${FLOWERS[id].label[uiLocale]}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -168,8 +182,8 @@ export default function FloristFlow({ uiLocale, initial, edit, prefill }: Floris
                   {FLOWERS[id].label[uiLocale]}
                 </button>
               ))}
-            </div>
-            <div aria-live="polite" className="text-[13px] text-[var(--vf-muted)]">
+            </Bucket>
+            <div ref={count} tabIndex={-1} aria-live="polite" className="text-[13px] text-[var(--vf-muted)] outline-none">
               {enough ? t.fStems(flowers.length, PHOTO_LIMITS.maxStems) : t.fStemsMin(flowers.length, PHOTO_LIMITS.minStems)}
             </div>
           </>
@@ -211,13 +225,31 @@ export default function FloristFlow({ uiLocale, initial, edit, prefill }: Floris
         {step === 4 && saved && <Saved uiLocale={uiLocale} slug={saved.slug} editToken={saved.editToken} to={to.trim()} />}
       </div>
 
+      {!(step === STEPS - 1 && saved) && (
       <nav className="vf-nav mt-auto flex w-full items-center justify-between px-1 pb-4 pt-4">
         <button onClick={() => go(step - 1)} className={`px-1 py-2.5 font-bold text-[var(--vf-muted)] ${step === 0 || saved ? "invisible" : ""}`}>{t.fBack}</button>
         {step < STEPS - 1 && (
           <button onClick={() => canNext && go(step + 1)} disabled={!canNext} className="vf-btn">{t.fNext}</button>
         )}
       </nav>
+      )}
       <a href="/credits" className="pb-5 text-xs text-[var(--vf-muted)] underline">{t.credits}</a>
+    </div>
+  );
+}
+
+// Horizontal flower bucket; a fade on the right hints at more, and goes away at the end.
+function Bucket({ children }: { children: React.ReactNode }) {
+  const [atEnd, setAtEnd] = useState(false);
+  return (
+    <div className="relative max-w-full">
+      <div
+        onScroll={(e) => { const el = e.currentTarget; setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 4); }}
+        className="vf-bucket flex max-w-full gap-2 overflow-x-auto rounded-[18px] bg-[var(--vf-panel)] px-2 pb-2.5 pt-2 shadow-[0_8px_24px_-16px_rgba(60,40,20,.4)]"
+      >
+        {children}
+      </div>
+      {!atEnd && <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-10 rounded-r-[18px] bg-gradient-to-l from-[#f3ece2] to-transparent" />}
     </div>
   );
 }

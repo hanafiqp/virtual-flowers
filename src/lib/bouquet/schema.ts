@@ -17,11 +17,11 @@ import {
 // Strip control characters (keep newline), bidirectional overrides and
 // invisible characters (used to disguise text, e.g. in link previews), then trim. Text is always rendered
 // as plain text by React, so this is about tidiness, not HTML safety.
-const cleanText = (max: number) =>
-  z
-    .string()
-    .transform((s) => s.replace(/[\u0000-\u0009\u000b-\u001f\u007f-\u009f\u061c\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g, "").trim())
-    .pipe(z.string().max(max));
+/** What the server keeps of a text field. The browser uses it too, so both agree on "empty". */
+export const visibleText = (s: string) =>
+  s.replace(/[\u0000-\u0009\u000b-\u001f\u007f-\u009f\u061c\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g, "").trim();
+
+const cleanText = (max: number) => z.string().transform(visibleText).pipe(z.string().max(max));
 
 // "|| 0" turns -0 into 0 so saved JSON is stable.
 const round = (n: number, places = 4) => Math.round(n * 10 ** places) / 10 ** places || 0;

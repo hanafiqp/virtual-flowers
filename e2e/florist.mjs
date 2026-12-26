@@ -21,12 +21,16 @@ await p.waitForTimeout(700); await p.screenshot({ path: `${SP}/a2-flowers.png` }
 // Keyboard: remove the last flower with its button, then add it back
 await p.getByRole("button", { name: "Lepas Anemon merah" }).focus(); await p.keyboard.press("Enter");
 ok("remove button takes a flower out", (await p.getByRole("button", { name: /^Lepas / }).count()) === 5);
+ok("focus stays on a remove button", await p.evaluate(() => document.activeElement?.getAttribute("aria-label")?.startsWith("Lepas") === true));
 await p.click('button[aria-label="+ Anemon merah"]');
 ok("6 flowers on canvas", (await p.locator("svg[role=img] image[href^='/flowers/'][href*='rose'], svg[role=img] image[href*='peony'], svg[role=img] image[href*='anemone']").count()) === 6);
 await p.click("text=Lanjut"); await p.click("text=Pita krem"); await p.waitForTimeout(300);
 await p.screenshot({ path: `${SP}/a3-ribbon.png` });
 await p.click("text=Lanjut");
-await p.fill("#to", "Sari"); await p.click("button:has-text('Terima kasih')"); await p.click("text=Butuh ide kalimat?"); await p.fill("#from", "Budi");
+await p.fill("#to", "Sari"); await p.click("button:has-text('Terima kasih')");
+const ideaFree = await p.evaluate(() => { const b = [...document.querySelectorAll("button")].find((x) => x.textContent === "Butuh ide kalimat?"); b.scrollIntoView({ block: "end" }); const r = b.getBoundingClientRect(); return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === b; });
+ok("idea button not covered by the sticky nav", ideaFree);
+await p.click("text=Butuh ide kalimat?"); await p.fill("#from", "Budi");
 ok("idea filled the message", (await p.inputValue("#msg")).length > 10);
 await p.screenshot({ path: `${SP}/a4-card.png` });
 await p.click("text=Lanjut"); await p.waitForTimeout(400);
@@ -43,6 +47,7 @@ ok("envelope shows recipient", await r.getByText("Ada titipan untuk Sari").isVis
 await r.screenshot({ path: `${SP}/a6-envelope.png` });
 await r.click("text=ketuk untuk membuka"); await r.waitForTimeout(2600);
 ok("card shows sender", await r.getByText("— Budi").isVisible());
+ok("greeting appears once on the card", (await r.locator("article").innerText()).split("Untuk Sari,").length === 2);
 await r.screenshot({ path: `${SP}/a7-open.png`, fullPage: true });
 
 const e = await ctx.newPage(); watch(e);
@@ -61,6 +66,11 @@ if (process.env.SVG_SLUG) {
   await r.getByRole("button", { name: /Tap to open|Ketuk untuk membuka/ }).click();
   await r.waitForTimeout(1500);
   ok("old svg bouquet opens", (await r.locator("svg[role=img] g[data-stem]").count()) > 0);
+  if (process.env.SVG_EDIT) {
+    const se = await ctx.newPage(); await se.goto(process.env.SVG_EDIT, { waitUntil: "networkidle" });
+    await se.getByRole("tab").first().waitFor({ timeout: 10000 });
+    ok("svg edit keeps the classic look", await se.evaluate(() => !!document.querySelector(".bg-gradient-to-br.from-pink-50")));
+  }
 }
 for (const path of ["/for/shark-flower"]) { const res = await r.goto(base + path); ok(`legacy ${path} 200`, res.status() === 200); }
 console.log("errors:", errs.length ? errs : "none");
