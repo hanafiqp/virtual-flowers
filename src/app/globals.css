@@ -178,11 +178,6 @@
     font-size: 1.125rem;
   }
   
-  /* Improve touch targets */
-  button, input, .clickable {
-    min-height: 44px;
-    min-width: 44px;
-  }
   
   /* Better mobile animations */
   .mobile-reduced-motion {
@@ -190,6 +185,22 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Improve touch targets on phones. In the base layer so Tailwind utilities
+   (e.g. min-h-dvh) still win; data-compact opts out for colour swatches. */
+@layer base {
+  @media (max-width: 768px) {
+    button:not([data-compact]), input:not([data-compact]), .clickable {
+      min-height: 44px;
+      min-width: 44px;
+    }
+  }
+}
+
+/* Keep focused fields clear of the editor's sticky save bar on phones */
+@media (max-width: 1023px) {
+  html { scroll-padding-bottom: 7rem; }
 }
 
 /* Prevent zoom on input focus on iOS */

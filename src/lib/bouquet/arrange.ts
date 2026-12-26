@@ -32,7 +32,7 @@ export function autoArrange(stems: readonly Pick<Stem, "flowerId" | "color">[], 
   // Fillers: spread on the outer ring, behind everything.
   filler.forEach((s, i) => {
     const t = filler.length === 1 ? 0.5 : i / (filler.length - 1);
-    const angle = Math.PI * (1.08 - t * 1.16); // left to right along the top arc
+    const angle = Math.PI * (0.94 - t * 0.88); // left to right along the top arc
     out.push({
       ...s,
       x: round4(clamp(CENTER_X + Math.cos(angle) * DOME_HALF_WIDTH * between(rng, 0.85, 1.05), 0.05, 0.95)),
@@ -97,7 +97,7 @@ export function surprise(
     theme,
     recipient,
     sender,
-    message: generateMessage(rng, theme, locale, { recipient, sender }),
+    message: generateMessage(rng, theme, locale, { recipient }),
     wrap: pick(rng, def.wraps),
     ribbon: pick(rng, def.ribbons),
     stems: autoArrange(picks, rng),
