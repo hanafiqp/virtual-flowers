@@ -11,28 +11,37 @@ import { DICTS } from "@/i18n/dict";
 // to the server or in Referer headers. Read it here and send it to the action.
 export default function EditLoader({ slug, uiLocale }: { slug: string; uiLocale: Locale }) {
   const t = DICTS[uiLocale];
-  const [state, setState] = useState<{ status: "loading" } | { status: "bad" } | { status: "ok"; b: Bouquet; token: string }>({ status: "loading" });
+  const [state, setState] = useState<
+    { status: "loading" } | { status: "bad"; message: string } | { status: "ok"; b: Bouquet; token: string; hidden: boolean }
+  >({ status: "loading" });
 
   useEffect(() => {
     const token = new URLSearchParams(window.location.hash.slice(1)).get("t") ?? "";
     let alive = true;
     loadForEditAction(slug, token)
-      .then((b) => alive && setState(b ? { status: "ok", b, token } : { status: "bad" }))
-      .catch(() => alive && setState({ status: "bad" }));
+      .then((r) => {
+        if (!alive) return;
+        if (r.ok) setState({ status: "ok", b: r.bouquet, token, hidden: r.hidden });
+        else setState({ status: "bad", message: r.error === "auth" ? t.editInvalid : r.error === "rate" ? t.errorRate : t.errorGeneric });
+      })
+      .catch(() => alive && setState({ status: "bad", message: t.errorGeneric }));
     return () => {
       alive = false;
     };
-  }, [slug]);
+  }, [slug, t]);
 
   if (state.status === "loading") return <p className="py-20 text-center text-slate-500">…</p>;
-  if (state.status === "bad") return <p className="mx-auto max-w-md px-4 py-20 text-center text-slate-600">{t.editInvalid}</p>;
+  if (state.status === "bad") return <p className="mx-auto max-w-md px-4 py-20 text-center text-slate-600">{state.message}</p>;
 
-  const { b, token } = state;
+  const { b, token, hidden } = state;
   return (
+    <>
+    {hidden && <p role="status" className="mx-auto max-w-3xl px-4 pb-2 text-center text-sm text-amber-800"><span className="inline-block rounded-xl bg-amber-50 px-3 py-2">{t.hiddenNotice}</span></p>}
     <Editor
       uiLocale={uiLocale}
       edit={{ slug, token }}
       initial={{ locale: b.locale, theme: b.theme, recipient: b.recipient, sender: b.sender, message: b.message, wrap: b.wrap, ribbon: b.ribbon, stems: b.stems }}
     />
+    </>
   );
 }

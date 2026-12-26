@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Copy, Check, Dices, Sparkles, Trash2, ArrowUpToLine, CopyPlus, Wand2, Send, Eraser } from "lucide-react";
 import { BouquetView, VIEW_H, VIEW_W } from "@/components/bouquet/BouquetView";
 import { FlowerHead } from "@/components/bouquet/FlowerHead";
-import { autoArrange, surprise } from "@/lib/bouquet/arrange";
+import { autoArrange, normalizeZ, surprise } from "@/lib/bouquet/arrange";
 import { generateMessage } from "@/lib/bouquet/messages";
 import { makeRng, randomSeed } from "@/lib/rng";
 import {
@@ -185,14 +185,14 @@ export default function Editor({ uiLocale, initial, edit }: EditorProps) {
     setError(null);
     let res: SaveResult;
     try {
-      res = edit ? await updateBouquetAction(edit.slug, edit.token, b) : await createBouquetAction(b);
+      const payload = { ...b, stems: normalizeZ(b.stems) };
+      res = edit ? await updateBouquetAction(edit.slug, edit.token, payload) : await createBouquetAction(payload);
     } catch {
       res = { ok: false, error: "server" };
     }
     setSaving(false);
     if (res.ok) {
       setDone({ slug: res.slug, editToken: res.editToken });
-      if (res.editToken) rememberBouquet(res.slug, res.editToken, b.recipient);
     } else {
       setError(res.error === "rate" ? t.errorRate : res.error === "invalid" ? t.errorInvalid : res.error === "auth" ? t.editInvalid : t.errorGeneric);
     }
@@ -242,7 +242,7 @@ export default function Editor({ uiLocale, initial, edit }: EditorProps) {
                 {t.selected}: {FLOWERS[sel.flowerId].label[uiLocale]}
               </span>
               <div className="flex gap-1">
-                <IconBtn label={t.toFront} onClick={() => dispatch({ type: "stem", index: selected, patch: { z: topZ(b.stems) } })}><ArrowUpToLine className="h-4 w-4" /></IconBtn>
+                <IconBtn label={t.toFront} onClick={() => sel.z < topZ(b.stems) - 1 && dispatch({ type: "stem", index: selected, patch: { z: topZ(b.stems) } })}><ArrowUpToLine className="h-4 w-4" /></IconBtn>
                 <IconBtn label={t.duplicate} onClick={() => b.stems.length < LIMITS.maxStems && (dispatch({ type: "add", stem: { ...sel, x: clamp(sel.x + 0.06, 0.03, 0.97), y: clamp(sel.y + 0.03, 0.03, 0.97), z: topZ(b.stems) } }), setSelected(b.stems.length))}><CopyPlus className="h-4 w-4" /></IconBtn>
                 <IconBtn label={t.remove} onClick={() => { dispatch({ type: "remove", index: selected }); setSelected(null); }}><Trash2 className="h-4 w-4 text-rose-600" /></IconBtn>
               </div>
@@ -426,18 +426,6 @@ function Swatches({ colors, value, onChange, label }: { colors: readonly string[
       ))}
     </div>
   );
-}
-
-// Keeps the creator's edit links in this browser, so they can find them again.
-function rememberBouquet(slug: string, token: string, recipient: string) {
-  try {
-    const key = "vf_my_bouquets";
-    const list = JSON.parse(localStorage.getItem(key) ?? "[]") as unknown[];
-    list.unshift({ slug, token, recipient, at: new Date().toISOString() });
-    localStorage.setItem(key, JSON.stringify(list.slice(0, 50)));
-  } catch {
-    // Storage blocked (private mode): the link on screen is still the source of truth.
-  }
 }
 
 function Done({ uiLocale, slug, editToken, recipient, onAgain, edited }: { uiLocale: Locale; slug: string; editToken?: string; recipient: string; onAgain: () => void; edited: boolean }) {

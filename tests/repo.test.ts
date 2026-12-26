@@ -45,7 +45,7 @@ describe("bouquet repo", () => {
     expect(await getBouquetForEdit(sql, slug, "wrong")).toBeNull();
     expect(await updateBouquet(sql, slug, "wrong", changed)).toBe(false);
     expect((await getBouquet(sql, slug))!.message).not.toBe("baru");
-    expect(await getBouquetForEdit(sql, slug, editToken)).not.toBeNull();
+    expect(await getBouquetForEdit(sql, slug, editToken)).toMatchObject({ hidden: false });
     expect(await updateBouquet(sql, slug, editToken, changed)).toBe(true);
     expect((await getBouquet(sql, slug))!.message).toBe("baru");
   });
@@ -58,11 +58,13 @@ describe("bouquet repo", () => {
   });
 
   it("hides a bouquet after enough different visitors report it, ignoring repeats", async () => {
-    const { slug } = await createBouquet(sql, data());
+    const { slug, editToken } = await createBouquet(sql, data());
     for (let i = 0; i < REPORTS_TO_HIDE + 2; i++) await reportBouquet(sql, slug, "spam", "same-visitor");
     expect(await getBouquet(sql, slug)).not.toBeNull();
     for (let i = 1; i < REPORTS_TO_HIDE; i++) await reportBouquet(sql, slug, "spam", `visitor-${i}`);
     expect(await getBouquet(sql, slug)).toBeNull();
+    // The owner can still open it, and is told it is hidden.
+    expect(await getBouquetForEdit(sql, slug, editToken)).toMatchObject({ hidden: true });
     expect(await reportBouquet(sql, "zzzzzzzzzz", "spam", "x")).toBe("not-found");
   });
 

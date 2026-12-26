@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { headers } from "next/headers";
 import { cache } from "react";
 import { db } from "@/lib/db";
-import { countView, getBouquet } from "@/lib/bouquet/repo";
+import { getBouquet } from "@/lib/bouquet/repo";
 import { DICTS } from "@/i18n/dict";
 import Reveal from "@/components/recipient/Reveal";
 
@@ -33,11 +32,7 @@ export default async function BouquetPage({ params }: { params: Params }) {
   const b = await load(slug);
   if (!b) notFound();
 
-  // Link previews (WhatsApp, Telegram, …) should not count as views.
-  const ua = (await headers()).get("user-agent") ?? "";
-  if (!/bot|crawl|spider|preview|whatsapp|telegram|facebookexternalhit|slack|discord/i.test(ua)) {
-    await countView(db(), slug).catch(() => {});
-  }
-
+  // Views are counted when the gift is opened (see Reveal), not on page load,
+  // so link previews and refreshes do not write to the database.
   return <Reveal bouquet={b} />;
 }

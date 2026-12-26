@@ -64,6 +64,19 @@ export function autoArrange(stems: readonly Pick<Stem, "flowerId" | "color">[], 
   return out;
 }
 
+/**
+ * Renumbers z to 0..n-1, keeping the stacking order. "To front" keeps adding
+ * 1 to the top z, so without this a long edit history would pass the limit.
+ */
+export function normalizeZ<T extends { z: number }>(stems: readonly T[]): T[] {
+  const rank = new Map(stems.map((s, i) => [i, 0]));
+  stems
+    .map((s, i) => ({ z: s.z, i }))
+    .sort((a, b) => a.z - b.z || a.i - b.i)
+    .forEach(({ i }, r) => rank.set(i, r));
+  return stems.map((s, i) => ({ ...s, z: rank.get(i)! }));
+}
+
 /** A random but tasteful bouquet for a theme (or a random theme). */
 export function surprise(
   rng: Rng,

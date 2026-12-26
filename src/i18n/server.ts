@@ -11,7 +11,11 @@ export async function getLocale(): Promise<Locale> {
   return /^\s*(id|ms)\b/i.test(accept) ? "id" : "en";
 }
 
-/** Visitor IP as seen by Vercel (first x-forwarded-for entry). */
+/**
+ * Visitor IP. On Vercel the platform overwrites x-forwarded-for, so the first
+ * entry is trustworthy there. On other hosts a client can set this header:
+ * put a proxy in front that overwrites it before relying on rate limits.
+ */
 export async function clientIp(): Promise<string> {
   const h = await headers();
   return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";

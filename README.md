@@ -25,8 +25,8 @@ npm test                          # unit + database tests
 ## Deploy (Vercel + Neon, both free plans)
 
 1. In Vercel, the Neon integration sets `DATABASE_URL`. Use the **pooled** connection string.
-2. Add `IP_HASH_SALT` (a long random string) in Vercel → Settings → Environment Variables.
-3. Run the migration once against Neon: `DATABASE_URL=<neon url> node scripts/migrate.mjs`.
+2. Add `IP_HASH_SALT` (at least 32 random characters, e.g. `openssl rand -hex 24`; the app refuses to run without it) in Vercel → Settings → Environment Variables.
+3. Run the migration once against Neon with the **direct** (non-pooled) URL, so its lock holds: `DATABASE_URL=<neon direct url> node scripts/migrate.mjs`.
 4. Deploy.
 
 Free-plan notes: Vercel Hobby is for non-commercial use only. Paid "Pro" features later mean moving to a paid Vercel plan. Neon Free does not bill overages; writes fail when the 1 GB limit is reached.
@@ -40,3 +40,12 @@ Free-plan notes: Vercel Hobby is for non-commercial use only. Paid "Pro" feature
 - `src/components/bouquet/`: SVG flowers and the bouquet renderer.
 - `src/components/editor/`, `src/components/recipient/`: the two main screens.
 - `src/i18n/dict.ts`: all interface text in both languages.
+
+## Moderation
+
+Three reports from different visitors hide a bouquet. To restore one after checking it, in the Neon SQL editor:
+
+```sql
+UPDATE bouquets SET hidden = false WHERE slug = '<slug>';
+DELETE FROM reports WHERE slug = '<slug>';
+```

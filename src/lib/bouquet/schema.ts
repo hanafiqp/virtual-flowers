@@ -9,12 +9,13 @@ import {
   WRAP_IDS,
 } from "./catalog";
 
-// Strip control characters (keep newline) and trim. Text is always rendered
+// Strip control characters (keep newline) and bidirectional overrides
+// (used to disguise text, e.g. in link previews), then trim. Text is always rendered
 // as plain text by React, so this is about tidiness, not HTML safety.
 const cleanText = (max: number) =>
   z
     .string()
-    .transform((s) => s.replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, "").trim())
+    .transform((s) => s.replace(/[\u0000-\u0009\u000b-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, "").trim())
     .pipe(z.string().max(max));
 
 // "|| 0" turns -0 into 0 so saved JSON is stable.

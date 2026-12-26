@@ -8,7 +8,7 @@ import { BouquetView } from "@/components/bouquet/BouquetView";
 import { THEMES, LIMITS } from "@/lib/bouquet/catalog";
 import type { Bouquet } from "@/lib/bouquet/schema";
 import { DICTS } from "@/i18n/dict";
-import { reportAction } from "@/app/actions";
+import { openedAction, reportAction } from "@/app/actions";
 
 // Recipient view: a wrapped gift first, then the bouquet grows in and the
 // card appears. UI text follows the bouquet's message language.
@@ -25,7 +25,10 @@ export default function Reveal({ bouquet: b }: { bouquet: Bouquet }) {
         {!open ? (
           <motion.button
             key="gift"
-            onClick={() => setOpen(true)}
+            onClick={() => {
+              setOpen(true);
+              countOpenOnce(b.slug);
+            }}
             className="flex min-h-dvh w-full flex-col items-center justify-center gap-6 px-6 text-center"
             exit={{ opacity: 0, scale: 1.15 }}
             transition={{ duration: 0.4 }}
@@ -95,6 +98,18 @@ export default function Reveal({ bouquet: b }: { bouquet: Bouquet }) {
       </AnimatePresence>
     </main>
   );
+}
+
+// One view per browser per bouquet. If storage is blocked we still count.
+function countOpenOnce(slug: string) {
+  const key = `vf_opened_${slug}`;
+  try {
+    if (localStorage.getItem(key)) return;
+    localStorage.setItem(key, "1");
+  } catch {
+    /* storage blocked */
+  }
+  openedAction(slug).catch(() => {});
 }
 
 function Report({ slug, locale }: { slug: string; locale: Bouquet["locale"] }) {

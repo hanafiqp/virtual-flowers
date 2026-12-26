@@ -7,6 +7,7 @@ import { clientIp } from "@/i18n/server";
 import { LOCALE_COOKIE } from "@/i18n/dict";
 import { bouquetInputSchema, reportSchema, type Bouquet } from "@/lib/bouquet/schema";
 import {
+  countView,
   createBouquet,
   getBouquetForEdit,
   hitRateLimit,
@@ -21,9 +22,13 @@ export type SaveResult =
 const SLUG_RE = /^[a-z0-9]{10}$/;
 const TOKEN_RE = /^[A-Za-z0-9_-]{43}$/;
 
-// Per visitor (hashed IP), per 10 minutes.
-const LIMITS = { create: 10, update: 40, report: 5, edit: 30 } as const;
+// Per visitor (hashed IP bucket), per 10 minutes.
+const LIMITS = { create: 10, update: 40, report: 5, edit: 30, view: 60 } as const;
 const WINDOW = 600;
+// Across all visitors, per hour: protects the free database from scripted floods.
+const GLOBAL_CREATES_PER_HOUR = 500;
+
+const isStr = (v: unknown): v is string => typeof v === "string";
 
 async function allowed(action: keyof typeof LIMITS): Promise<boolean> {
   const key = `${action}:${ipHash(await clientIp())}`;
@@ -35,6 +40,7 @@ export async function createBouquetAction(input: unknown): Promise<SaveResult> {
   if (!parsed.success) return { ok: false, error: "invalid" };
   try {
     if (!(await allowed("create"))) return { ok: false, error: "rate" };
+    if (!(await hitRateLimit(db(), "create:global", GLOBAL_CREATES_PER_HOUR, 3600))) return { ok: false, error: "rate" };
     const { slug, editToken } = await createBouquet(db(), parsed.data);
     return { ok: true, slug, editToken };
   } catch (e) {
@@ -43,8 +49,8 @@ export async function createBouquetAction(input: unknown): Promise<SaveResult> {
   }
 }
 
-export async function updateBouquetAction(slug: string, token: string, input: unknown): Promise<SaveResult> {
-  if (!SLUG_RE.test(slug) || !TOKEN_RE.test(token)) return { ok: false, error: "auth" };
+export async function updateBouquetAction(slug: unknown, token: unknown, input: unknown): Promise<SaveResult> {
+  if (!isStr(slug) || !isStr(token) || !SLUG_RE.test(slug) || !TOKEN_RE.test(token)) return { ok: false, error: "auth" };
   const parsed = bouquetInputSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: "invalid" };
   try {
@@ -57,11 +63,31 @@ export async function updateBouquetAction(slug: string, token: string, input: un
   }
 }
 
+export type LoadResult =
+  | { ok: true; bouquet: Bouquet; hidden: boolean }
+  | { ok: false; error: "auth" | "rate" | "server" };
+
 /** The edit token travels in the URL fragment, so the page sends it here. */
-export async function loadForEditAction(slug: string, token: string): Promise<Bouquet | null> {
-  if (!SLUG_RE.test(slug) || !TOKEN_RE.test(token)) return null;
-  if (!(await allowed("edit"))) return null;
-  return getBouquetForEdit(db(), slug, token);
+export async function loadForEditAction(slug: unknown, token: unknown): Promise<LoadResult> {
+  if (!isStr(slug) || !isStr(token) || !SLUG_RE.test(slug) || !TOKEN_RE.test(token)) return { ok: false, error: "auth" };
+  try {
+    if (!(await allowed("edit"))) return { ok: false, error: "rate" };
+    const r = await getBouquetForEdit(db(), slug, token);
+    return r ? { ok: true, bouquet: r.bouquet, hidden: r.hidden } : { ok: false, error: "auth" };
+  } catch (e) {
+    console.error("loadForEditAction", e);
+    return { ok: false, error: "server" };
+  }
+}
+
+/** Called once when the recipient opens the gift (the browser remembers it). */
+export async function openedAction(slug: unknown): Promise<void> {
+  if (!isStr(slug) || !SLUG_RE.test(slug)) return;
+  try {
+    if (await allowed("view")) await countView(db(), slug);
+  } catch (e) {
+    console.error("openedAction", e);
+  }
 }
 
 export async function reportAction(input: unknown): Promise<{ ok: boolean }> {

@@ -14,6 +14,8 @@ const sql = postgres(url, { max: 1, prepare: false, onnotice: () => {} });
 const dir = join(import.meta.dirname, "..", "db", "migrations");
 
 try {
+  // Serialise concurrent runs (e.g. two deploys at once).
+  await sql`SELECT pg_advisory_lock(727001)`;
   const [{ exists }] = await sql`
     SELECT to_regclass('public.schema_migrations') IS NOT NULL AS exists`;
   const done = new Set(

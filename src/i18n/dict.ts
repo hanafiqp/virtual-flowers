@@ -76,6 +76,7 @@ const id = {
   notFound: "Buket ini tidak ditemukan atau sudah disembunyikan.",
   editInvalid: "Link edit tidak valid. Pastikan kamu membuka link lengkap yang diberikan saat membuat buket.",
   editTitle: "Edit buket",
+  hiddenNotice: "Buket ini disembunyikan karena dilaporkan beberapa pengunjung. Penerima tidak bisa membukanya.",
   disclaimer: "Isi buket dibuat oleh pengguna.",
   language: "English",
 };
@@ -156,6 +157,7 @@ const en: Dict = {
   notFound: "This bouquet was not found or has been hidden.",
   editInvalid: "This edit link is not valid. Make sure you opened the full link you got when creating the bouquet.",
   editTitle: "Edit bouquet",
+  hiddenNotice: "This bouquet was hidden after reports from several visitors. Recipients cannot open it.",
   disclaimer: "Bouquet content is made by users.",
   language: "Bahasa Indonesia",
 };

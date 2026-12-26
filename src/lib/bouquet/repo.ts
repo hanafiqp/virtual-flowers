@@ -62,17 +62,17 @@ export async function getBouquet(sql: postgres.Sql, slug: string): Promise<Bouqu
   return rows.length ? toBouquet(rows[0]) : null;
 }
 
-/** Read for the edit page; null unless the token matches. */
+/** Read for the edit page; null unless the token matches. Includes hidden ones. */
 export async function getBouquetForEdit(
   sql: postgres.Sql,
   slug: string,
   token: string,
-): Promise<Bouquet | null> {
-  const rows = await sql<(Row & { edit_token_hash: string })[]>`
-    SELECT slug, locale, theme, recipient, sender, message, wrap, ribbon, stems, views, created_at, edit_token_hash
+): Promise<{ bouquet: Bouquet; hidden: boolean } | null> {
+  const rows = await sql<(Row & { edit_token_hash: string; hidden: boolean })[]>`
+    SELECT slug, locale, theme, recipient, sender, message, wrap, ribbon, stems, views, created_at, edit_token_hash, hidden
     FROM bouquets WHERE slug = ${slug}`;
   if (!rows.length || !tokenMatches(token, rows[0].edit_token_hash)) return null;
-  return toBouquet(rows[0]);
+  return { bouquet: toBouquet(rows[0]), hidden: rows[0].hidden };
 }
 
 /** Replaces the bouquet's content. Returns false if the slug or token is wrong. */
@@ -100,6 +100,9 @@ export async function countView(sql: postgres.Sql, slug: string): Promise<void> 
  * Records a report (one per visitor per bouquet). Hides the bouquet once
  * REPORTS_TO_HIDE different visitors have reported it.
  */
+// To un-hide after a manual check (Neon SQL editor):
+//   UPDATE bouquets SET hidden = false WHERE slug = '...';
+//   DELETE FROM reports WHERE slug = '...';
 export async function reportBouquet(
   sql: postgres.Sql,
   slug: string,
