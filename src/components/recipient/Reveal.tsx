@@ -112,7 +112,7 @@ function countOpenOnce(slug: string) {
   openedAction(slug).catch(() => {});
 }
 
-function Report({ slug, locale }: { slug: string; locale: Bouquet["locale"] }) {
+export function Report({ slug, locale }: { slug: string; locale: Bouquet["locale"] }) {
   const t = DICTS[locale];
   const [state, setState] = useState<"closed" | "open" | "sending" | "done" | "failed">("closed");
   const [reason, setReason] = useState("");

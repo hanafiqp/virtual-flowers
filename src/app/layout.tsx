@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Nunito, Homemade_Apple, Nanum_Pen_Script } from "next/font/google";
 import "./globals.css";
 import { getLocale } from "@/i18n/server";
 
@@ -12,6 +12,11 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
+
+// Florist look: friendly sans for UI, two handwriting faces for tags and cards.
+const nunito = Nunito({ variable: "--font-vf-sans", subsets: ["latin"], weight: ["600", "700", "800"] });
+const apple = Homemade_Apple({ variable: "--font-vf-tag", subsets: ["latin"], weight: "400" });
+const pen = Nanum_Pen_Script({ variable: "--font-vf-pen", subsets: ["latin"], weight: "400" });
 
 // Absolute base for link-preview images. Vercel sets VERCEL_PROJECT_PRODUCTION_URL.
 const siteUrl = process.env.SITE_URL
@@ -31,7 +36,7 @@ export default async function RootLayout({
   return (
     <html lang={await getLocale()}>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${nunito.variable} ${apple.variable} ${pen.variable} antialiased`}
       >
         {children}
       </body>

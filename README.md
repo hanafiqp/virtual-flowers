@@ -7,6 +7,12 @@ Arrange a digital bouquet and send it as a link. Free, no sign-up.
 - `/b/<slug>`: the recipient opens a gift, the bouquet grows in, then the card. They can reply with a bouquet or report it. Three reports from different visitors hide it.
 - `/for/<key>`: the first version's hand-made bouquets (e.g. `shark-flower`), unchanged.
 
+## Florist flow (default)
+
+`/create` walks through five steps: paper, flowers (real cut-out photos), ribbon, card, send. These bouquets are saved with `style = 'photo'`. Bouquets made with the first, drawn editor keep `style = 'svg'` and still open and edit as before.
+
+Photos come from Wikimedia Commons; sources, authors and licences are in `public/flowers/CREDITS.md`. Keep that file when adding photos.
+
 ## Run locally
 
 Needs Node 20.9+ and PostgreSQL (15 or newer).
@@ -26,7 +32,7 @@ npm test                          # unit + database tests
 
 1. In Vercel, the Neon integration sets `DATABASE_URL`. Use the **pooled** connection string.
 2. Add `IP_HASH_SALT` for **both Production and Preview** (at least 32 random characters, e.g. `openssl rand -hex 24`; the server refuses to start without it) in Vercel → Settings → Environment Variables.
-3. Run the migration once against Neon with the **direct** (non-pooled) URL, (the script refuses the `-pooler` host): `DATABASE_URL=<neon direct url> node scripts/migrate.mjs`.
+3. Run the migrations against Neon (needed again for `002_bouquet_style.sql` before deploying the florist flow) with the **direct** (non-pooled) URL, (the script refuses the `-pooler` host): `DATABASE_URL=<neon direct url> node scripts/migrate.mjs`.
 4. Deploy.
 
 Free-plan notes: Vercel Hobby is for non-commercial use only. Paid "Pro" features later mean moving to a paid Vercel plan. Neon Free does not bill overages; writes fail when the 1 GB limit is reached.

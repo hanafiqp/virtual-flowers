@@ -153,5 +153,8 @@ export function FlowerHead({ flowerId, color }: Props) {
           })}
         </g>
       );
+    default:
+      // Photo flowers are drawn by the florist renderer, not here.
+      return null;
   }
 }

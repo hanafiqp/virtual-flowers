@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "db:migrate": "node --env-file-if-exists=.env.local scripts/migrate.mjs",
-    "e2e": "node e2e/flow.mjs"
+    "e2e": "node e2e/florist.mjs"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.5.5",

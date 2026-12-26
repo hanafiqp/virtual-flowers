@@ -4,8 +4,13 @@ import {
   FLOWER_IDS,
   LIMITS,
   LOCALES,
+  PHOTO_LIMITS,
+  PHOTO_WRAP_IDS,
+  RIBBONS,
   RIBBON_IDS,
+  STYLES,
   THEME_IDS,
+  WRAPS,
   WRAP_IDS,
 } from "./catalog";
 
@@ -38,16 +43,32 @@ export const stemSchema = z
 
 export type Stem = z.infer<typeof stemSchema>;
 
-export const bouquetInputSchema = z.object({
-  locale: z.enum(LOCALES),
-  theme: z.enum(THEME_IDS),
-  recipient: cleanText(LIMITS.name),
-  sender: cleanText(LIMITS.name),
-  message: cleanText(LIMITS.message),
-  wrap: z.enum(WRAP_IDS),
-  ribbon: z.enum(RIBBON_IDS),
-  stems: z.array(stemSchema).min(LIMITS.minStems).max(LIMITS.maxStems),
-});
+export const bouquetInputSchema = z
+  .object({
+    // "svg": classic drawn bouquet. "photo": florist flow with cut-out photos.
+    // Missing means "svg", so bouquets and clients from before this field keep working.
+    style: z.enum(STYLES).default("svg"),
+    locale: z.enum(LOCALES),
+    theme: z.enum(THEME_IDS),
+    recipient: cleanText(LIMITS.name),
+    sender: cleanText(LIMITS.name),
+    message: cleanText(LIMITS.message),
+    wrap: z.enum(WRAP_IDS),
+    ribbon: z.enum(RIBBON_IDS),
+    stems: z.array(stemSchema).min(LIMITS.minStems).max(LIMITS.maxStems),
+  })
+  .superRefine((b, ctx) => {
+    // Each style only uses its own parts, so each renderer always knows what it draws.
+    const photo = b.style === "photo";
+    if (b.stems.some((s) => !!FLOWERS[s.flowerId].photo !== photo))
+      ctx.addIssue({ code: "custom", path: ["stems"], message: "flower does not match style" });
+    if (photo ? !(PHOTO_WRAP_IDS as readonly string[]).includes(b.wrap) : !!WRAPS[b.wrap].photo)
+      ctx.addIssue({ code: "custom", path: ["wrap"], message: "wrap does not match style" });
+    if (!!RIBBONS[b.ribbon].photo !== photo)
+      ctx.addIssue({ code: "custom", path: ["ribbon"], message: "ribbon does not match style" });
+    if (photo && (b.stems.length < PHOTO_LIMITS.minStems || b.stems.length > PHOTO_LIMITS.maxStems))
+      ctx.addIssue({ code: "custom", path: ["stems"], message: "photo bouquet needs 3-9 flowers" });
+  });
 
 export type BouquetInput = z.input<typeof bouquetInputSchema>;
 export type BouquetData = z.output<typeof bouquetInputSchema>;
