@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Virtual Flowers
 
-## Getting Started
+Arrange a digital bouquet and send it as a link. Free, no sign-up.
 
-First, run the development server:
+- `/create`: drag flowers on a canvas, or use **Auto-arrange** and **Surprise me**. Pick a theme, wrap and ribbon. Write a message or generate one from the theme (Indonesian or English).
+- Saving gives two links: a share link `/b/<slug>` and a secret edit link `/b/<slug>/edit#t=<token>` (shown once; only its hash is stored).
+- `/b/<slug>`: the recipient opens a gift, the bouquet grows in, then the card. They can reply with a bouquet or report it. Three reports from different visitors hide it.
+- `/for/<key>`: the first version's hand-made bouquets (e.g. `shark-flower`), unchanged.
 
-```bash
+## Run locally
+
+Needs Node 20.9+ and PostgreSQL (15 or newer).
+
+```sh
+cp .env.example .env.local        # then set IP_HASH_SALT to a long random string
+createdb virtual_flowers_dev
+createdb virtual_flowers_test     # used only by tests
+npm install
+npm run db:migrate
+DATABASE_URL=postgres://localhost:5432/virtual_flowers_test node scripts/migrate.mjs
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm test                          # unit + database tests
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deploy (Vercel + Neon, both free plans)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. In Vercel, the Neon integration sets `DATABASE_URL`. Use the **pooled** connection string.
+2. Add `IP_HASH_SALT` (a long random string) in Vercel → Settings → Environment Variables.
+3. Run the migration once against Neon: `DATABASE_URL=<neon url> node scripts/migrate.mjs`.
+4. Deploy.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Free-plan notes: Vercel Hobby is for non-commercial use only. Paid "Pro" features later mean moving to a paid Vercel plan. Neon Free does not bill overages; writes fail when the 1 GB limit is reached.
 
-## Learn More
+## Code map
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/lib/bouquet/catalog.ts`: flowers, wraps, ribbons, themes. IDs are stored in the database: add, never rename.
+- `src/lib/bouquet/schema.ts`: validation for everything saved.
+- `src/lib/bouquet/arrange.ts`, `messages.ts`: auto-arrange, Surprise me, message templates.
+- `src/lib/bouquet/repo.ts`: database access. `db/migrations/`: schema.
+- `src/components/bouquet/`: SVG flowers and the bouquet renderer.
+- `src/components/editor/`, `src/components/recipient/`: the two main screens.
+- `src/i18n/dict.ts`: all interface text in both languages.
