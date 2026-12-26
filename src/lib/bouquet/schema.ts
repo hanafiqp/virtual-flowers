@@ -66,6 +66,8 @@ export const bouquetInputSchema = z
       ctx.addIssue({ code: "custom", path: ["wrap"], message: "wrap does not match style" });
     if (!!RIBBONS[b.ribbon].photo !== photo)
       ctx.addIssue({ code: "custom", path: ["ribbon"], message: "ribbon does not match style" });
+    if (photo && (!b.recipient || !b.message))
+      ctx.addIssue({ code: "custom", path: ["message"], message: "photo bouquet needs a recipient and a message" });
     if (photo && (b.stems.length < PHOTO_LIMITS.minStems || b.stems.length > PHOTO_LIMITS.maxStems))
       ctx.addIssue({ code: "custom", path: ["stems"], message: "photo bouquet needs 3-9 flowers" });
   });

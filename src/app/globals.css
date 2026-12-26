@@ -242,7 +242,7 @@ textarea {
 :root {
   --vf-bg: #efe6da;
   --vf-ink: #3b2f28;
-  --vf-muted: #8b7b6e;
+  --vf-muted: #6b5c50; /* 5.2:1 on --vf-bg (WCAG AA) */
   --vf-accent: #b24a3c;
   --vf-btn: #2f4a3a;
   --vf-line: #e3d6c6;
@@ -250,6 +250,7 @@ textarea {
 }
 .vf-page {
   min-height: 100dvh;
+  overflow-x: clip; /* rotated foliage must not cause sideways scrolling */
   color: var(--vf-ink);
   font-family: var(--font-vf-sans), system-ui, sans-serif;
   background-color: var(--vf-bg);
@@ -287,3 +288,11 @@ textarea {
 .vf-rise-late { animation-delay: 0.9s; }
 @keyframes vf-rise { from { transform: translateY(60px); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .vf-sway, .vf-drop, .vf-rise { animation: none; } }
+
+/* Keep the bouquet small enough that the Next button stays on screen on short phones */
+.vf-stage { max-width: min(380px, calc((100dvh - 330px) * 340 / 460)); min-width: 220px; }
+/* Flower bucket: thin visible scrollbar and a fade hinting there is more to the right */
+.vf-bucket { scrollbar-width: thin; scrollbar-color: #cdbfae transparent; mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.vf-bucket:hover, .vf-bucket:focus-within { mask-image: none; }
+/* Back/Next stay on screen on short phones */
+.vf-nav { position: sticky; bottom: 0; z-index: 5; background: linear-gradient(to bottom, transparent, var(--vf-bg) 35%); padding-bottom: max(12px, env(safe-area-inset-bottom)); }

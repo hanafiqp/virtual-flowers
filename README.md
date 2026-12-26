@@ -47,6 +47,13 @@ Free-plan notes: Vercel Hobby is for non-commercial use only. Paid "Pro" feature
 - `src/components/editor/`, `src/components/recipient/`: the two main screens.
 - `src/i18n/dict.ts`: all interface text in both languages.
 
+## Deploying the florist flow (order matters)
+
+1. Run `db/migrations/002_bouquet_style.sql` on Neon **before** merging: `DATABASE_URL='<neon direct url>' node scripts/migrate.mjs`. Old code keeps working after it (the new column defaults to `'svg'`). New code without it fails on every bouquet page.
+2. Merge; Vercel deploys.
+3. Rollback: safe only until the first photo bouquet is saved. After that, older code cannot render `satin-*` ribbons, so fix forward instead.
+4. Previews: give Vercel Preview its own Neon branch/database so photo bouquets made on a preview never reach production data.
+
 ## Moderation
 
 Three reports from different visitors hide a bouquet. To restore one after checking it, in the Neon SQL editor:

@@ -1,24 +1,24 @@
 # Photo credits
 
-Photos from Wikimedia Commons, cut out from their backgrounds, resized and in some cases recoloured (derivative works). Each file keeps the licence of its source; CC BY-SA derivatives are shared under the same licence.
+Photos from Wikimedia Commons. Each file keeps the licence of its source; CC BY-SA derivatives are shared under the same licence. Also shown at /credits.
 
-| file | original | author | licence | source |
+| file | original | author | licence | changes |
 |---|---|---|---|---|
-| rose-pink | Rose on white background.jpg | Filo gèn' | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Rose_on_white_background.jpg |
-| rose-cabbage | Rosa white background.jpg | Filo gèn' | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Rosa_white_background.jpg |
-| rose-peach | Orange rose extracted.jpg | User:Nino Barbieri | CC BY-SA 2.5 | https://commons.wikimedia.org/wiki/File:Orange_rose_extracted.jpg |
-| peony-red | Paeonia (2005-0608-B) isolated on white.jpg | Photo by and (c)2008 Derek Ramsey (Ram-Man).  Co-attribution must be given to the Chanticleer Garden. | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Paeonia_(2005-0608-B)_isolated_on_white.jpg |
-| rose-deep | Rosa Roja Spain Camuñas.jpg | Pavlemadrid commons | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Rosa_Roja_Spain_Camu%C3%B1as.jpg |
-| anemone-red | Anemone-Coronaria-MK-ZE-Calanit002.png | MathKnight | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Anemone-Coronaria-MK-ZE-Calanit002.png |
-| gerbera-pink | Pink Gerbera (5888414978).jpg | Scott Wylie from UK | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Pink_Gerbera_(5888414978).jpg |
-| anemone-blue | Anemone blanda-001.jpg | User:Nino Barbieri | CC BY-SA 2.5 | https://commons.wikimedia.org/wiki/File:Anemone_blanda-001.jpg |
-| acacia-1 | 2020 year. Herbarium. Acacia. img-001.jpg | Dmitry Makeev | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2020_year._Herbarium._Acacia._img-001.jpg |
-| acacia-2 | 2020 year. Herbarium. Acacia. img-003.jpg | Dmitry Makeev | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2020_year._Herbarium._Acacia._img-003.jpg |
-| sprig-fern | 2016-10-11. Растения в Донецке 05.jpg | This image was scanned or photoreproduced by Andrew Butko. Contact infоrmation -  e-mail: abutko@gmail.com. Other scans <a href="//commons.wikimedia.org | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:2016-10-11._%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D0%BD%D0%B8%D1%8F_%D0%B2_%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%B5_05.jpg |
-| sprig-lace | 2016-10-11. Растения в Донецке 10.jpg | This image was scanned or photoreproduced by Andrew Butko. Contact infоrmation -  e-mail: abutko@gmail.com. Other scans <a href="//commons.wikimedia.org | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:2016-10-11._%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D0%BD%D0%B8%D1%8F_%D0%B2_%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%B5_10.jpg |
-| kraft | Kraft tileable 1024x1024.png | see source | Public domain | https://commons.wikimedia.org/wiki/File:Kraft_tileable_1024x1024.png |
-| bow-pink, bow-red, bow-cream (recoloured) | Pink Bow.jpg | Stilfehler | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Pink_Bow.jpg |
-| lily-orange | Lily flower on white background.jpg | Paolo Neo | Public domain | https://commons.wikimedia.org/wiki/File:Lily_flower_on_white_background.jpg |
-| dahlia | Dahlia on white Background.jpg | Amada44 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Dahlia_on_white_Background.jpg |
-| aster-yellow | Aster flower head (54914780595).jpg | AS Photography from Poland | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Aster_flower_head_(54914780595).jpg |
-| gerbera-orange | Gerbera white background.jpg | Bff | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Gerbera_white_background.jpg |
+| rose-pink.webp | [Rose on white background](https://commons.wikimedia.org/wiki/File:Rose_on_white_background.jpg) | Filo gèn' | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Background removed, cropped and resized |
+| rose-cabbage.webp | [Rosa white background](https://commons.wikimedia.org/wiki/File:Rosa_white_background.jpg) | Filo gèn' | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Background removed, cropped and resized |
+| rose-peach.webp | [Orange rose extracted](https://commons.wikimedia.org/wiki/File:Orange_rose_extracted.jpg) | Nino Barbieri | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) | Background removed, cropped and resized |
+| peony-red.webp | [Paeonia (2005-0608-B) isolated on white](https://commons.wikimedia.org/wiki/File:Paeonia_%282005-0608-B%29_isolated_on_white.jpg) | Derek Ramsey (Ram-Man), co-attribution: Chanticleer Garden | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Background removed, cropped and resized |
+| rose-deep.webp | [Rosa Roja Spain Camuñas](https://commons.wikimedia.org/wiki/File:Rosa_Roja_Spain_Camu%C3%B1as.jpg) | Pavlemadrid | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Background removed, cropped and resized |
+| anemone-red.webp | [Anemone coronaria](https://commons.wikimedia.org/wiki/File:Anemone-Coronaria-MK-ZE-Calanit002.png) | MathKnight | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Background removed, cropped and resized |
+| gerbera-pink.webp | [Pink Gerbera](https://commons.wikimedia.org/wiki/File:Pink_Gerbera_%285888414978%29.jpg) | Scott Wylie | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | Background removed, cropped and resized |
+| anemone-blue.webp | [Anemone blanda](https://commons.wikimedia.org/wiki/File:Anemone_blanda-001.jpg) | Nino Barbieri | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) | Background removed, cropped and resized |
+| acacia-1.webp | [Herbarium. Acacia (img-001)](https://commons.wikimedia.org/wiki/File:2020_year._Herbarium._Acacia._img-001.jpg) | Dmitry Makeev | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Background removed, cropped and resized |
+| acacia-2.webp | [Herbarium. Acacia (img-003)](https://commons.wikimedia.org/wiki/File:2020_year._Herbarium._Acacia._img-003.jpg) | Dmitry Makeev | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Background removed, cropped and resized |
+| sprig-fern.webp | [Plants in Donetsk (05)](https://commons.wikimedia.org/wiki/File:2016-10-11._%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D0%BD%D0%B8%D1%8F_%D0%B2_%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%B5_05.jpg) | Andrew Butko | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Background removed, cropped and resized |
+| sprig-lace.webp | [Plants in Donetsk (10)](https://commons.wikimedia.org/wiki/File:2016-10-11._%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D0%BD%D0%B8%D1%8F_%D0%B2_%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%B5_10.jpg) | Andrew Butko | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Background removed, cropped and resized |
+| kraft.webp | [Kraft tileable](https://commons.wikimedia.org/wiki/File:Kraft_tileable_1024x1024.png) | Coyau | [Public domain](https://commons.wikimedia.org/wiki/File:Kraft_tileable_1024x1024.png) | Resized |
+| bow-pink.webp, bow-red.webp, bow-cream.webp | [Pink Bow](https://commons.wikimedia.org/wiki/File:Pink_Bow.jpg) | Stilfehler | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Background removed, cropped and resized; red and cream versions recoloured |
+| lily-orange.webp | [Lily flower on white background](https://commons.wikimedia.org/wiki/File:Lily_flower_on_white_background.jpg) | Paolo Neo | [Public domain](https://commons.wikimedia.org/wiki/File:Lily_flower_on_white_background.jpg) | Background removed, cropped and resized |
+| dahlia.webp | [Dahlia on white Background](https://commons.wikimedia.org/wiki/File:Dahlia_on_white_Background.jpg) | Amada44 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Background removed, cropped and resized |
+| aster-yellow.webp | [Aster flower head](https://commons.wikimedia.org/wiki/File:Aster_flower_head_%2854914780595%29.jpg) | AS Photography from Poland | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Background removed, cropped and resized |
+| gerbera-orange.webp | [Gerbera white background](https://commons.wikimedia.org/wiki/File:Gerbera_white_background.jpg) | Bff | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Background removed, cropped and resized |

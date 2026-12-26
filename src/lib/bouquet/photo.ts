@@ -43,3 +43,9 @@ export function slotStems(flowerIds: readonly FlowerId[]): Stem[] {
 export function flowersOf(stems: readonly Stem[]): FlowerId[] {
   return [...stems].sort((a, b) => a.z - b.z).map((s) => s.flowerId);
 }
+
+/** Text for the little tag: whole characters only, with an ellipsis when cut. */
+export function tagText(text: string, max = 18): string {
+  const chars = Array.from(text);
+  return chars.length <= max ? text : chars.slice(0, max).join("").trimEnd() + "…";
+}

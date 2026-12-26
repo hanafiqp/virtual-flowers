@@ -54,3 +54,29 @@ describe("photo bouquets", () => {
     for (const id of PHOTO_FLOWER_IDS) expect(FLOWERS[id].photo!.src).toMatch(/^\/flowers\/[a-z-]+\.webp$/);
   });
 });
+
+describe("review fixes (florist flow)", () => {
+  it("photo bouquets need a recipient and a message on the server too", async () => {
+    expect(bouquetInputSchema.safeParse({ ...photo(), recipient: "" }).success).toBe(false);
+    expect(bouquetInputSchema.safeParse({ ...photo(), message: "   " }).success).toBe(false);
+  });
+
+  it("tag text keeps whole characters and marks cut names", async () => {
+    const { tagText } = await import("@/lib/bouquet/photo");
+    expect(tagText("untuk Sari")).toBe("untuk Sari");
+    expect(tagText("for Alexandra Maximiliana")).toBe("for Alexandra Maxi…");
+    expect(tagText("untuk 👩‍❤️‍👨👩‍❤️‍👨👩‍❤️‍👨👩‍❤️‍👨").endsWith("\uD83D")).toBe(false);
+  });
+
+  it("every photo asset has a credit with a licence link", async () => {
+    const { PHOTO_CREDITS } = await import("@/lib/credits");
+    const fs = await import("node:fs");
+    const files = fs.readdirSync("public/flowers").filter((f) => f.endsWith(".webp"));
+    for (const f of files) {
+      const c = PHOTO_CREDITS.find((x) => x.files.includes(f));
+      expect(c, f).toBeTruthy();
+      expect(c!.licenceUrl).toMatch(/^https:\/\/(creativecommons\.org|commons\.wikimedia\.org)/);
+      expect(c!.author).not.toMatch(/<|see source|@/);
+    }
+  });
+});

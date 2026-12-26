@@ -32,6 +32,7 @@ export default async function Home() {
           <PhotoBouquet stems={hero} wrap="kraft" ribbon="satin-red" tag={t.tagFor("")} className="h-full w-full" title={t.appName} />
         </section>
       </main>
+      <footer className="pb-6 text-center text-xs"><a href="/credits" className="text-[var(--vf-muted)] underline">{t.credits}</a></footer>
     </div>
   );
 }

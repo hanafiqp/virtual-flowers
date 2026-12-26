@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { PhotoBouquet } from "./PhotoBouquet";
 import { Report } from "@/components/recipient/Reveal";
@@ -13,6 +13,9 @@ import { openedAction } from "@/app/actions";
 export default function PhotoReveal({ bouquet: b }: { bouquet: Bouquet }) {
   const t = DICTS[b.locale];
   const [open, setOpen] = useState(false);
+  const card = useRef<HTMLElement>(null);
+  // The envelope button disappears on open: move focus to the card so it is not lost.
+  useEffect(() => { if (open) card.current?.focus({ preventScroll: true }); }, [open]);
   const reply = `/create?theme=${b.theme}&to=${encodeURIComponent(b.sender)}&from=${encodeURIComponent(b.recipient)}`;
 
   if (!open)
@@ -40,7 +43,7 @@ export default function PhotoReveal({ bouquet: b }: { bouquet: Bouquet }) {
       <div className="vf-rise mt-6 aspect-[340/460] w-full max-w-[400px]">
         <PhotoBouquet stems={b.stems} wrap={b.wrap} ribbon={b.ribbon} tag={t.tagFor(b.recipient)} className="h-full w-full" title={t.envelope(b.recipient)} />
       </div>
-      <article className="vf-card vf-rise vf-rise-late w-full max-w-[380px] -rotate-1">
+      <article ref={card} tabIndex={-1} className="vf-card vf-rise vf-rise-late w-full max-w-[380px] -rotate-1 outline-none">
         {b.recipient && <div className="vf-hand">{t.dear(b.recipient)}</div>}
         <div className="vf-hand mt-1.5">{b.message}</div>
         {b.sender && <div className="vf-hand mt-1.5 text-right">{t.from(b.sender)}</div>}
@@ -51,6 +54,7 @@ export default function PhotoReveal({ bouquet: b }: { bouquet: Bouquet }) {
       </div>
       <div className="w-full max-w-[380px]">
         <Report slug={b.slug} locale={b.locale} />
+        <p className="mt-2 text-center text-xs"><a href="/credits" className="text-[var(--vf-muted)] underline">{t.credits}</a></p>
       </div>
     </main>
   );

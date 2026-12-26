@@ -18,6 +18,10 @@ await p.click("text=Lanjut");
 ok("next disabled with 0 flowers", await p.locator("button:has-text('Lanjut')").isDisabled());
 for (const k of ["Peoni merah", "Mawar taman", "Mawar pink", "Mawar merah tua", "Mawar peach", "Anemon merah"]) await p.click(`button[aria-label="+ ${k}"]`);
 await p.waitForTimeout(700); await p.screenshot({ path: `${SP}/a2-flowers.png` });
+// Keyboard: remove the last flower with its button, then add it back
+await p.getByRole("button", { name: "Lepas Anemon merah" }).focus(); await p.keyboard.press("Enter");
+ok("remove button takes a flower out", (await p.getByRole("button", { name: /^Lepas / }).count()) === 5);
+await p.click('button[aria-label="+ Anemon merah"]');
 ok("6 flowers on canvas", (await p.locator("svg[role=img] image[href^='/flowers/'][href*='rose'], svg[role=img] image[href*='peony'], svg[role=img] image[href*='anemone']").count()) === 6);
 await p.click("text=Lanjut"); await p.click("text=Pita krem"); await p.waitForTimeout(300);
 await p.screenshot({ path: `${SP}/a3-ribbon.png` });
@@ -43,11 +47,21 @@ await r.screenshot({ path: `${SP}/a7-open.png`, fullPage: true });
 
 const e = await ctx.newPage(); watch(e);
 await e.goto(edit, { waitUntil: "networkidle" });
-await e.getByText("Pilih kertasmu").waitFor({ timeout: 10000 });
+await e.getByRole("heading", { name: "Pilih kertasmu" }).waitFor({ timeout: 10000 });
 for (let i = 0; i < 4; i++) await e.click("text=Lanjut");
 await e.click("text=Simpan perubahan"); await e.getByText("Link untuk penerima").waitFor({ timeout: 15000 });
 ok("edit saved", true);
 
+// Credits page lists every photo with a licence link
+await r.goto(base + "/credits", { waitUntil: "networkidle" });
+ok("credits page lists photos", (await r.locator("main li").count()) >= 18);
+// An old drawn (svg) bouquet still opens, if one is given
+if (process.env.SVG_SLUG) {
+  await r.goto(`${base}/b/${process.env.SVG_SLUG}`, { waitUntil: "networkidle" });
+  await r.getByRole("button", { name: /Tap to open|Ketuk untuk membuka/ }).click();
+  await r.waitForTimeout(1500);
+  ok("old svg bouquet opens", (await r.locator("svg[role=img] g[data-stem]").count()) > 0);
+}
 for (const path of ["/for/shark-flower"]) { const res = await r.goto(base + path); ok(`legacy ${path} 200`, res.status() === 200); }
 console.log("errors:", errs.length ? errs : "none");
 await b.close();

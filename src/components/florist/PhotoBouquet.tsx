@@ -1,6 +1,6 @@
 import { useId } from "react";
 import { FLOWERS, RIBBONS, WRAPS, type RibbonId, type WrapId } from "@/lib/bouquet/catalog";
-import { PHOTO_H, PHOTO_W } from "@/lib/bouquet/photo";
+import { PHOTO_H, PHOTO_W, tagText } from "@/lib/bouquet/photo";
 import type { Stem } from "@/lib/bouquet/schema";
 
 // Draws a florist-style bouquet from real cut-out photos on a 340 x 460 canvas.
@@ -37,7 +37,8 @@ export function PhotoBouquet({ stems, wrap, ribbon, tag, onStemClick, dropIndex,
   const uid = useId().replace(/:/g, "");
   const id = (n: string) => `${n}-${uid}`;
   const url = (n: string) => `url(#${id(n)})`;
-  const paperFilter = WRAPS[wrap].photo?.filter ?? "";
+  // One CSS filter value: an inline style would otherwise replace the SVG shadow filter.
+  const paperStyle = { filter: `${url("paper")} ${WRAPS[wrap].photo?.filter ?? ""}`.trim() };
   // Back row first so the front row overlaps it.
   const order = stems.map((s, i) => ({ s, i })).sort((a, b) => a.s.y - b.s.y || a.s.z - b.s.z);
   const backPath = "M22 190 C40 120 92 72 170 62 C248 72 300 120 318 190 L196 392 L144 392 Z";
@@ -78,7 +79,7 @@ export function PhotoBouquet({ stems, wrap, ribbon, tag, onStemClick, dropIndex,
       </defs>
 
       {/* Back sheet */}
-      <g filter={url("paper")} style={{ filter: paperFilter || undefined }}>
+      <g style={paperStyle}>
         <path d={backPath} fill={url("kraft")} />
         <path d={backPath} fill={url("foldBack")} style={{ mixBlendMode: "soft-light" }} />
       </g>
@@ -110,7 +111,7 @@ export function PhotoBouquet({ stems, wrap, ribbon, tag, onStemClick, dropIndex,
       </g>
 
       {/* Front sheet with a folded lip */}
-      <g filter={url("paper")} style={{ filter: paperFilter || undefined }}>
+      <g style={paperStyle}>
         <path d={frontPath} fill={url("kraft")} />
         <path d={frontPath} fill={url("foldFront")} style={{ mixBlendMode: "soft-light" }} />
         <path d={lipPath} fill={url("kraft")} />
@@ -125,7 +126,7 @@ export function PhotoBouquet({ stems, wrap, ribbon, tag, onStemClick, dropIndex,
           <path d="M196 404 L254 404 L262 414 L254 424 L196 424 Z" fill="#fbf6ec" stroke="#d9cdbb" strokeWidth=".8" filter={url("paper")} />
           <circle cx="255" cy="414" r="2" fill="#d9cdbb" />
           <text x="201" y="418" fontSize="7.5" fill="#4a3a30" wordSpacing="3" style={{ fontFamily: "var(--font-vf-tag), cursive" }}>
-            {tag.slice(0, 18)}
+            {tagText(tag)}
           </text>
         </g>
       )}
